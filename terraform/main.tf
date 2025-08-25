@@ -215,8 +215,8 @@ resource "aws_route53_record" "config" {
 # Process and upload config files using locals instead of deprecated template provider
 locals {
   config_files = {
-    for file in fileset(var.config_files_path, "*.json.tpl") :
-    file => templatefile("${var.config_files_path}/${file}", {
+    for file in fileset("${path.module}/config/stable", "*.json.tpl") :
+    file => templatefile("${path.module}/config/stable/${file}", {
       config_version = var.config_version
       domain_name    = var.domain_name
       env            = var.env

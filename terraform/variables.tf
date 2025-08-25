@@ -24,11 +24,6 @@ variable "cloudfront_ttl" {
   default     = 86400 # 24 hours
 }
 
-variable "config_files_path" {
-  description = "Path to the folder containing config template files"
-  type        = string
-}
-
 variable "certificate_arn" {
   description = "ACM certificate ARN for CloudFront distribution"
   type        = string
